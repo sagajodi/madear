@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 🤍</title>
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#ffe5ee, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+
+.foto {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 0 30px #ff9fbd;
+    animation: glow 2s infinite alternate;
+    position: relative;
+    z-index: 2;
+}
+
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px #ffc1d6;
+    }
+
+    to {
+        box-shadow: 0 0 35px #ff7fa8;
+    }
+}
+
+.nama {
+    margin-top: 20px;
+    font-size: 25px;
+    color: #ff5c8a;
+    font-weight: bold;
+}
+
+.kata {
+    color: #999;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.love {
+    position: absolute;
+    color: #ff7fa8;
+    animation: naik 6s linear infinite;
+}
+
+
+.putar {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -20px;
+    left: 50%;
+    margin-left: -115px;
+    animation: rotate 8s linear infinite;
+    z-index: 1;
+}
+
+
+.putar span {
+    position: absolute;
+    font-size: 20px;
+    color: #ff5c8a;
+}
+
+
+@keyframes rotate {
+
+from {
+    transform: rotate(0deg);
+}
+
+to {
+    transform: rotate(360deg);
+}
+
+}
+
+
+@keyframes naik {
+
+0% {
+    transform: translateY(100vh);
+    opacity: 0;
+}
+
+30% {
+    opacity: 1;
+}
+
+100% {
+    transform: translateY(-20vh);
+    opacity: 0;
+}
+
+}
+
+.bintang {
+    position: absolute;
+    color: #ffd1df;
+    font-size: 25px;
+    animation: kedip 2s infinite;
+    top: 20%;
+    left: 20%;
+}
+
+.b2 {
+    top: 70%;
+    left: 80%;
+}
+
+.b3 {
+    top: 30%;
+    left: 85%;
+}
+
+
+@keyframes kedip {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+button {
+    margin-top: 15px;
+    background: #ff7fa8;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #ffc1d6;
+}
+
+button:hover {
+    background: #ff5c8a;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+button {
+    margin-top: 15px;
+    background: #ff7fa8;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #ffc1d6;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="putar">
+    <span style="top:-10px; left:95px;">♡</span>
+    <span style="right:-10px; top:95px;">♡</span>
+    <span style="bottom:-10px; left:95px;">♡</span>
+    <span style="left:-10px; top:95px;">♡</span>
+</div>
+
+
+<img class="foto" src="foto.jpg">
+
+
+<button onclick="putarLagu()">🎧 klik buat musik</button>
+
+<audio id="musik">
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="nama">
+    melcicii 🩷
+</div>
+
+<p class="kata">
+    i love u neng
+</p>
+
+</div>
+
+
+<script>
+
+
+let nama = "Melsi Apriliya";
+
+
+function buatLove(){
+
+let love = document.createElement("div");
+
+love.className="love";
+
+love.innerHTML="♡ "+nama+" ♡";
+
+love.style.left=Math.random()*100+"vw";
+
+love.style.fontSize=(Math.random()*15+15)+"px";
+
+love.style.animationDuration=(Math.random()*3+4)+"s";
+
+
+document.body.appendChild(love);
+
+
+setTimeout(()=>{
+love.remove();
+},6000);
+
+}
+
+
+setInterval(buatLove,400);
+
+function putarLagu(){
+
+    let musik = document.getElementById("musik");
+
+    musik.play();
+
+}
+
+</script>
+
+<div class="bintang">✦</div>
+<div class="bintang b2">✦</div>
+<div class="bintang b3">✦</div>
+
+</body>
+</html>
